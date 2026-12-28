@@ -1,10 +1,10 @@
-from . import models
-from . import wizard
+from . import models  # noqa: F401
+from . import wizard  # noqa: F401
 
 
 def post_init_hook(env):
     """Seed the dashboard singleton with real data after first install."""
-    env['wellness.dashboard']._refresh_pulse()
+    env["wellness.dashboard"]._refresh_pulse()
 
 
 def post_load():

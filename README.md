@@ -37,18 +37,24 @@ In a modern workplace, understanding the emotional state of a workforce is key t
 
 ## 🚀 Installation
 
-1. Place the `wellness_check` folder into your Odoo `addons` directory.
-2. Update the App List in Odoo and search for "WellnessCheck".
+1. Place this repository in a folder named `hr_wellness_check` inside your Odoo `addons` directory.
+2. Update the App List in Odoo and search for "HR Wellness Check".
 3. Install the module.
 4. Ensure employees have the necessary permissions assigned via the "Human Resources" access groups.
+
+### Coming from `wellness_check`
+
+The technical name changed from `wellness_check` to `hr_wellness_check`. Odoo treats
+it as a different module: a database with the old module does not upgrade
+automatically, and uninstalling `wellness_check` deletes its data. Back up first.
 
 ---
 
 ## 🛠️ Technical Details
 
 - **Dependencies**: `base`, `web`, `hr`.
-- **Framework**: Developed for Odoo 17+ (compatible with standard web assets).
-- **Backend Service**: Uses a JavaScript service (`wellness_check_service.js`) to trigger the check-in wizard asynchronously after login.
+- **Framework**: Developed for Odoo 18.
+- **Backend Service**: Uses a JavaScript service (`hr_wellness_check_service.esm.js`) to trigger the check-in wizard asynchronously after login.
 
 ---
 

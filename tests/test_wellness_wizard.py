@@ -1,55 +1,63 @@
 from odoo.tests.common import TransactionCase
 from odoo import fields
 
-class TestWellnessWizard(TransactionCase):
 
+class TestWellnessWizard(TransactionCase):
     def setUp(self):
         super(TestWellnessWizard, self).setUp()
-        self.Wizard = self.env['wellness.check.wizard']
-        self.Check = self.env['wellness.check']
-        
-        # Clear existing data to ensure deterministic results
-        self.env['wellness.question'].search([]).unlink()
-        self.Check.search([]).unlink()
-        
-        # Ensure we have active questions for default_get tests
-        self.question_1 = self.env['wellness.question'].create({
-            'name': 'How is your work-life balance?',
-            'active': True,
-            'sequence': 1,
-        })
-        self.question_2 = self.env['wellness.question'].create({
-            'name': 'Are you happy with your tools?',
-            'active': True,
-            'sequence': 2,
-        })
+        self.Wizard = self.env["wellness.check.wizard"]
+        self.Check = self.env["wellness.check"]
+        self.User = self.env.user
 
-    def test_wizard_default_get_labels(self):
-        """Verify the wizard pulls correct active questions into labels."""
-        res = self.Wizard.default_get(['q1_label', 'q2_label', 'q3_label'])
-        
-        self.assertEqual(res.get('q1_label'), 'How is your work-life balance?')
-        self.assertEqual(res.get('q2_label'), 'Are you happy with your tools?')
-        # The 3rd should be a default fallback since we only created 2
-        self.assertEqual(res.get('q3_label'), 'Any suggestions for morale improvement?')
+        # Setup test questions
+        self.env["wellness.question"].create(
+            [
+                {"name": "Q1", "sequence": 1},
+                {"name": "Q2", "sequence": 2},
+                {"name": "Q3", "sequence": 3},
+            ]
+        )
 
-    def test_wizard_submission(self):
-        """Test that submitting the wizard creates an anonymous check record."""
-        # Create wizard instance
-        wizard = self.Wizard.create({
-            'mood_score': 10,
-            'q1_answer': 'Perfect balance!',
-            'q2_answer': 'Yes, very much.',
-        })
-        
-        # Submit the wizard
-        wizard.action_submit()
-        
-        # Verify the created record content
-        check = self.Check.search([], order='id desc', limit=1)
+    def test_wizard_default_get(self):
+        """Verify that wizard correctly loads question labels."""
+        wizard = self.Wizard.create({})
+        self.assertEqual(wizard.q1_label, "Q1")
+        self.assertEqual(wizard.q2_label, "Q2")
+        self.assertEqual(wizard.q3_label, "Q3")
+
+    def test_wizard_action_submit(self):
+        """Verify that submitting the wizard creates a record and updates user."""
+        wizard = self.Wizard.create(
+            {
+                "mood_score": 10,
+                "q1_answer": "I am happy",
+                "q2_answer": "Lunch was good",
+                "q3_answer": "No suggestions",
+            }
+        )
+
+        action = wizard.action_submit()
+        self.assertEqual(action["type"], "ir.actions.act_window_close")
+
+        # One check should be created
+        check = self.Check.search([], limit=1, order="id desc")
         self.assertEqual(check.mood_score, 10)
-        self.assertEqual(check.sentiment, 'happy')
-        self.assertEqual(check.q1_answer, 'Perfect balance!')
-        
-        # Verify the user's completion status is updated.
-        self.assertEqual(self.env.user.last_wellness_check_date, fields.Date.today())
+        self.assertEqual(check.q1_answer, "I am happy")
+        self.assertEqual(check.sentiment, "happy")
+
+        # User should be updated to today
+        self.assertEqual(self.User.last_hr_wellness_check_date, fields.Date.today())
+
+    def test_wizard_action_skip(self):
+        """Verify that skipping updates user but creates no record."""
+        count_before = self.Check.search_count([])
+        wizard = self.Wizard.create({})
+
+        action = wizard.action_skip()
+        self.assertEqual(action["type"], "ir.actions.act_window_close")
+
+        # No check should be created
+        self.assertEqual(self.Check.search_count([]), count_before)
+
+        # User should still be updated
+        self.assertEqual(self.User.last_hr_wellness_check_date, fields.Date.today())
