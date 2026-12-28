@@ -17,26 +17,36 @@ class WellnessPulseTrigger extends Component {
                 const { rpc, action } = this.env.services;
 
                 // Call the backend to see if we should show the prompt today
-                const shouldPrompt = await rpc("/web/dataset/call_kw/res.users/check_wellness_prompt", {
-                    model: "res.users",
-                    method: "check_wellness_prompt",
-                    args: [],
-                    kwargs: {},
-                });
+                const shouldPrompt = await rpc(
+                    "/web/dataset/call_kw/res.users/check_wellness_prompt",
+                    {
+                        model: "res.users",
+                        method: "check_wellness_prompt",
+                        args: [],
+                        kwargs: {},
+                    }
+                );
 
                 if (shouldPrompt) {
                     // Trigger the wizard after a tiny delay to allow the dashboard to render first
                     setTimeout(() => {
-                        action.doAction("wellness_check.action_wellness_check_wizard");
+                        action.doAction(
+                            "hr_wellness_check.action_hr_wellness_check_wizard"
+                        );
                     }, 500);
                 }
             } catch (err) {
                 // Silently catch errors so the main Odoo UI never breaks
-                console.warn("Wellness Check automated trigger suppressed an error:", err);
+                console.warn(
+                    "Wellness Check automated trigger suppressed an error:",
+                    err
+                );
             }
         });
     }
 }
 
-// Register as a Main Component so it loads with the web client but doesn't block boot
-registry.category("main_components").add("WellnessPulseTrigger", { Component: WellnessPulseTrigger });
+// Register as a Main Component so it loads with the web client but doesn"t block boot
+registry
+    .category("main_components")
+    .add("WellnessPulseTrigger", { Component: WellnessPulseTrigger });
