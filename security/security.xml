@@ -10,5 +10,12 @@
         <field name="name">Wellness Manager</field>
         <field name="category_id" ref="module_hr_wellness_check_category"/>
         <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <record id="wellness_check_wizard_own_rule" model="ir.rule">
+        <field name="name">Wellness wizard: own drafts only</field>
+        <field name="model_id" ref="model_wellness_check_wizard"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
     </record>
 </odoo>
