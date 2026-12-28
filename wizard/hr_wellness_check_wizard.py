@@ -48,23 +48,11 @@ class WellnessCheckWizard(models.TransientModel):
 
     @api.model
     def default_get(self, fields_list):
-        res = super(WellnessCheckWizard, self).default_get(fields_list)
+        res = super().default_get(fields_list)
         questions = self._default_questions()
 
-        if len(questions) > 0:
-            res["q1_label"] = questions[0].name
-        else:
-            res["q1_label"] = "How are you today?"
-
-        if len(questions) > 1:
-            res["q2_label"] = questions[1].name
-        else:
-            res["q2_label"] = "What was the highlight of your day?"
-
-        if len(questions) > 2:
-            res["q3_label"] = questions[2].name
-        else:
-            res["q3_label"] = "Any suggestions for morale improvement?"
+        for index, question in enumerate(questions, start=1):
+            res[f"q{index}_label"] = question.name
 
         return res
 
@@ -79,6 +67,9 @@ class WellnessCheckWizard(models.TransientModel):
         # Employees have no access to the responses, not even their own.
         self.env["wellness.check"].sudo().create(
             {
+                "q1_question": self.q1_label,
+                "q2_question": self.q2_label,
+                "q3_question": self.q3_label,
                 "q1_answer": self.q1_answer,
                 "q2_answer": self.q2_answer,
                 "q3_answer": self.q3_answer,

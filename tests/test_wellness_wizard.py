@@ -61,3 +61,26 @@ class TestWellnessWizard(TransactionCase):
 
         # User should still be updated
         self.assertEqual(self.User.last_hr_wellness_check_date, fields.Date.today())
+
+    def test_only_active_questions(self):
+        """The wizard shows as many questions as are active, up to three."""
+        Question = self.env["wellness.question"]
+        Question.search([]).active = False
+        for count in range(5):
+            with self.subTest(active_questions=count):
+                wizard = self.Wizard.create({})
+                labels = [wizard.q1_label, wizard.q2_label, wizard.q3_label]
+                shown = min(count, 3)
+                expected = [f"Active {n}" for n in range(shown)]
+                self.assertEqual(labels, expected + [False] * (3 - shown))
+                wizard.action_submit()
+            Question.create({"name": f"Active {count}", "sequence": count})
+
+    def test_question_is_kept_with_answer(self):
+        """Changing a question does not affect earlier responses."""
+        before = self.Check.search([])
+        self.Wizard.create({"q1_answer": "Yes"}).action_submit()
+        check = self.Check.search([]) - before
+        self.env["wellness.question"].search([("name", "=", "Q1")]).name = "Changed"
+        self.assertEqual(check.q1_question, "Q1")
+        self.assertEqual(check.q1_answer, "Yes")
