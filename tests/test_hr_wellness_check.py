@@ -1,5 +1,8 @@
-from odoo.tests.common import TransactionCase, new_test_user
+from psycopg2 import IntegrityError
+
 from odoo import fields
+from odoo.tests.common import TransactionCase, new_test_user
+from odoo.tools import mute_logger
 
 
 class TestWellnessCheck(TransactionCase):
@@ -18,19 +21,31 @@ class TestWellnessCheck(TransactionCase):
             }
         )
 
-    def test_sentiment_calculation(self):
-        """Test that sentiment is correctly calculated based on mood score."""
-        # Happy: 8-10
-        check_happy = self.Check.create({"mood_score": 9})
-        self.assertEqual(check_happy.sentiment, "happy")
+    def test_sentiment_boundaries(self):
+        expected = {
+            1: "sad",
+            4: "sad",
+            5: "neutral",
+            7: "neutral",
+            8: "happy",
+            10: "happy",
+        }
+        for score, sentiment in expected.items():
+            with self.subTest(score=score):
+                check = self.Check.create({"mood_score": score})
+                self.assertEqual(check.sentiment, sentiment)
 
-        # Neutral: 5-7
-        check_neutral = self.Check.create({"mood_score": 6})
-        self.assertEqual(check_neutral.sentiment, "neutral")
+    def test_sentiment_ignores_answers(self):
+        check = self.Check.create({"mood_score": 6, "q1_answer": "great, happy, love"})
+        self.assertEqual(check.sentiment, "neutral")
 
-        # Sad: 1-4
-        check_sad = self.Check.create({"mood_score": 3})
-        self.assertEqual(check_sad.sentiment, "sad")
+    @mute_logger("odoo.sql_db")
+    def test_score_out_of_range(self):
+        for model in ("wellness.check", "wellness.check.wizard"):
+            for score in (-1, 0, 11, 999):
+                with self.subTest(model=model, score=score):
+                    with self.assertRaises(IntegrityError), self.env.cr.savepoint():
+                        self.env[model].create({"mood_score": score})
 
     def test_user_prompt_logic(self):
         """Test the logic that determines if a user should see the prompt."""
@@ -63,18 +78,6 @@ class TestWellnessCheck(TransactionCase):
             "/hr_wellness_check/static/src/js/hr_wellness_check_service.esm.js",
             [path[0] for path in paths],
         )
-
-    def test_sentiment_edge_cases(self):
-        """Test with empty answers and mixed signals."""
-        # Empty answers should remain neutral if mood is 5
-        check_empty = self.Check.create({"mood_score": 5})
-        self.assertEqual(check_empty.sentiment, "neutral")
-
-        # High mood but negative keywords (mood should win at 9)
-        check_mixed = self.Check.create(
-            {"mood_score": 9, "q1_answer": "stressed and tired"}
-        )
-        self.assertEqual(check_mixed.sentiment, "happy")
 
     def test_questionnaire_ordering(self):
         """Test the sequence ordering of wellness questions."""

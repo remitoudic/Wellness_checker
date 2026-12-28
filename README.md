@@ -14,13 +14,12 @@ In a modern workplace, understanding the emotional state of a workforce is key t
 
 ### 1. Daily Wellness Pulse
 - **Automatic Login Popup**: Upon the first login of the day, employees are greeted with a friendly wellness wizard.
-- **Mood Tracking**: A visual mood slider (1-10) for quick sentiment reporting.
+- **Mood Tracking**: A score from 1 to 10 for quick sentiment reporting.
 - **Open Feedback**: Three targeted questions to capture qualitative data on performance, stress, and general happiness.
 
-### 2. Intelligent Sentiment Analysis
-- **Keyword Recognition**: The module automatically parses feedback to detect positive or negative trends.
-- **Automated Summary**: Generates a brief textual analysis based on combining numerical scores and textual sentiment.
-- **Classification**: Categorizes responses into "Happy," "Neutral," or "Sad" for high-level reporting.
+### 2. Clear Sentiment Rules
+- **Based on the score alone**: 1-4 is "Sad", 5-7 is "Neutral" and 8-10 is "Happy".
+- **Works in any language**: written answers are never interpreted automatically.
 
 ### 3. HR Wellness Dashboard
 - **Visual Analytics**: Interactive charts (pie charts, line graphs) to visualize organizational happiness over time.

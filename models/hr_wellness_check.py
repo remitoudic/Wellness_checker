@@ -12,8 +12,8 @@ class WellnessCheck(models.Model):
     or hr.employee models via Many2one fields. Access logging is disabled too,
     as it would store the author and the exact time of each response.
 
-    The records are processed using a simple keyword-based sentiment engine
-    to provide HR with aggregate insights into workplace morale.
+    The sentiment is derived from the mood score alone, to provide HR with
+    aggregate insights into workplace morale.
     """
 
     _name = "wellness.check"
@@ -43,108 +43,27 @@ class WellnessCheck(models.Model):
         [("happy", "Happy"), ("neutral", "Neutral"), ("sad", "Sad")],
         compute="_compute_sentiment",
         store=True,
-        help="Categorization of the employee's morale based on mood and keywords.",
+        help="Morale derived from the mood score: sad 1-4, neutral 5-7, happy 8-10.",
     )
 
-    analysis = fields.Text(
-        "Automated Analysis",
-        compute="_compute_sentiment",
-        store=True,
-        help="Summarized interpretation of the employee's feedback.",
-    )
+    _sql_constraints = [
+        (
+            "mood_score_range",
+            "CHECK(mood_score BETWEEN 1 AND 10)",
+            "The mood score must be between 1 and 10.",
+        ),
+    ]
 
-    @api.depends("q1_answer", "q2_answer", "q3_answer", "mood_score")
+    @api.depends("mood_score")
     def _compute_sentiment(self):
-        """
-        Scoring Engine: Analyzes text answers for positive/negative keywords
-        and combines the result with the reported mood score to determine
-        the overall sentiment level ("happy", "neutral", "sad").
-        """
-        # Keyword dictionaries for basic NLP analysis
-        positive_keywords = [
-            "happy",
-            "great",
-            "good",
-            "excellent",
-            "love",
-            "nice",
-            "smooth",
-            "efficient",
-            "motivated",
-            "well",
-            "fine",
-            "thanks",
-            "cool",
-            "perfect",
-            "awesome",
-            "excited",
-            "progress",
-            "team",
-            "help",
-        ]
-        negative_keywords = [
-            "sad",
-            "bad",
-            "poor",
-            "stress",
-            "tired",
-            "burnt",
-            "hard",
-            "difficult",
-            "noise",
-            "annoying",
-            "busy",
-            "pressure",
-            "broken",
-            "wait",
-            "slow",
-            "boring",
-            "angry",
-            "unhappy",
-            "lonely",
-            "stressful",
-            "exhausted",
-        ]
-
+        """1-4 is sad, 5-7 is neutral and 8-10 is happy."""
         for record in self:
-            # Aggregate all answers for cross-question keyword search
-            text = " ".join(
-                [
-                    record.q1_answer or "",
-                    record.q2_answer or "",
-                    record.q3_answer or "",
-                ]
-            ).lower()
-
-            # Simple keyword frequency calculation
-            pos_count = sum(1 for word in positive_keywords if word in text)
-            neg_count = sum(1 for word in negative_keywords if word in text)
-
-            score = pos_count - neg_count
-
-            # Hybrid Sentiment Logic:
-            # Prioritizes high/low mood scores but allows keywords to shift.
-            if record.mood_score >= 8 or (score > 1 and record.mood_score >= 6):
+            if record.mood_score >= 8:
                 record.sentiment = "happy"
-            elif record.mood_score <= 4 or (score < -1 and record.mood_score <= 5):
-                record.sentiment = "sad"
-            else:
+            elif record.mood_score >= 5:
                 record.sentiment = "neutral"
-
-            # Content Generation: Explain the data behind the classification
-            summary = ""
-            if record.sentiment == "happy":
-                summary = "Employee seems to be in good spirits. "
-                if pos_count > 0:
-                    summary += f"Positive keywords detected ({pos_count})."
-            elif record.sentiment == "sad":
-                summary = "Employee feedback shows lower morale. "
-                if neg_count > 0:
-                    summary += f"Negative keywords detected ({neg_count})."
             else:
-                summary = "Employee has a neutral sentiment."
-
-            record.analysis = summary
+                record.sentiment = "sad"
 
     @api.model
     def get_wellness_stats(self):

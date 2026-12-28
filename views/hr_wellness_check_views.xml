@@ -45,7 +45,6 @@
                 <field name="date"/>
                 <field name="mood_score" string="Mood (1-10)"/>
                 <field name="sentiment" widget="badge" decoration-success="sentiment == 'happy'" decoration-warning="sentiment == 'neutral'" decoration-danger="sentiment == 'sad'"/>
-                <field name="analysis"/>
                 <field name="q1_answer" optional="show"/>
                 <field name="q2_answer" optional="hide"/>
                 <field name="q3_answer" optional="hide"/>
@@ -67,9 +66,6 @@
                         <group name="sentiment" string="Evaluation">
                             <field name="mood_score" string="Mood Score (1-10)" readonly="1"/>
                             <field name="sentiment" widget="badge" decoration-success="sentiment == 'happy'" decoration-warning="sentiment == 'neutral'" decoration-danger="sentiment == 'sad'"/>
-                        </group>
-                        <group name="analysis" string="Automatic Analysis">
-                            <field name="analysis" readonly="1"/>
                         </group>
                     </group>
                     <notebook>

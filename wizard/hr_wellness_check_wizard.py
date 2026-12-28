@@ -34,6 +34,14 @@ class WellnessCheckWizard(models.TransientModel):
         help="Main numerical sentiment metric (1-10).",
     )
 
+    _sql_constraints = [
+        (
+            "mood_score_range",
+            "CHECK(mood_score BETWEEN 1 AND 10)",
+            "The mood score must be between 1 and 10.",
+        ),
+    ]
+
     q1_answer = fields.Text("Answer 1")
     q2_answer = fields.Text("Answer 2")
     q3_answer = fields.Text("Answer 3")
@@ -74,7 +82,7 @@ class WellnessCheckWizard(models.TransientModel):
                 "q1_answer": self.q1_answer,
                 "q2_answer": self.q2_answer,
                 "q3_answer": self.q3_answer,
-                "mood_score": self.mood_score or 5,
+                "mood_score": self.mood_score,
             }
         )
         self.env.user._mark_wellness_check_done()
