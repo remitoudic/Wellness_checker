@@ -63,7 +63,8 @@ class WellnessDashboard(models.Model):
         count = {sentiment: number for sentiment, number, _score in groups}
         total = sum(count.values())
         score = sum(group_score for _sentiment, _number, group_score in groups)
-        happy, neutral, sad = (count.get(s, 0) for s in ("happy", "neutral", "sad"))
+        happy = count.get("happy", 0)
+        sad = count.get("sad", 0)
         happy_percent = round(100 * happy / total) if total else 0
         sad_percent = round(100 * sad / total) if total else 0
         self.pulse_date = pulse_date

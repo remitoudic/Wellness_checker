@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0\n"
+"Project-Id-Version: Odoo Server 18.0-20261223\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-31 03:42+0000\n"
-"PO-Revision-Date: 2026-03-31 03:42+0000\n"
+"POT-Creation-Date: 2026-12-28 13:52+0000\n"
+"PO-Revision-Date: 2026-12-28 13:52+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -16,24 +16,126 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: hr_wellness_check
-#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_check__mood_score
-msgid "Mood Score (1-10)"
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.view_wellness_dashboard_form_snapshot
+msgid ""
+".\n"
+"                        To protect anonymity, a day's results appear from"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_question__active
+msgid "Active"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_check_wizard__already_submitted
+msgid "Already Submitted"
+msgstr ""
+
+#. module: hr_wellness_check
+#. odoo-python
+#: code:addons/hr_wellness_check/models/hr_wellness_check.py:0
+msgid "Anonymous Response"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.hr_wellness_check_view_form
+msgid "Anonymous Response -"
 msgstr ""
 
 #. module: hr_wellness_check
 #: model:ir.model,name:hr_wellness_check.model_wellness_check
-msgid "Employee Wellness Check"
+msgid "Anonymous Wellness Check-in"
 msgstr ""
 
 #. module: hr_wellness_check
-#: model:ir.actions.act_window,name:hr_wellness_check.action_wellness_pulse_dashboard
-#: model:ir.ui.menu,name:hr_wellness_check.menu_wellness_dashboard
-msgid "Wellness Dashboard"
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_check__q1_answer
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_check_wizard__q1_answer
+msgid "Answer 1"
 msgstr ""
 
 #. module: hr_wellness_check
-#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_dashboard__participation_today
-msgid "Participants Today"
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_check__q2_answer
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_check_wizard__q2_answer
+msgid "Answer 2"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_check__q3_answer
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_check_wizard__q3_answer
+msgid "Answer 3"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.hr_wellness_check_view_form
+msgid "Answers"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.constraint,message:hr_wellness_check.constraint_wellness_config_min_responses_floor
+msgid "At least 3 responses are needed to protect anonymity."
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.view_wellness_dashboard_form_snapshot
+msgid "Average Mood per Day (last 30 days)"
+msgstr ""
+
+#. module: hr_wellness_check
+#. odoo-python
+#: code:addons/hr_wellness_check/models/wellness_dashboard.py:0
+msgid "Average mood"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,help:hr_wellness_check.field_wellness_dashboard__history_graph
+msgid "Average mood per day, in the format of the dashboard_graph widget."
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.view_wellness_dashboard_form_snapshot
+msgid "Avg Mood"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.wellness_config_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.view_wellness_dashboard_form_snapshot
+msgid "Check-ins"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.hr_wellness_check_wizard_view_form
+msgid "Close"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.ui.menu,name:hr_wellness_check.menu_wellness_config
+msgid "Configuration"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.actions.act_window,help:hr_wellness_check.action_wellness_question
+msgid "Configure your daily wellness questions here!"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_check_wizard__create_uid
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_config__create_uid
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_dashboard__create_uid
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_question__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_check_wizard__create_date
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_config__create_date
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_dashboard__create_date
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_question__create_date
+msgid "Created on"
 msgstr ""
 
 #. module: hr_wellness_check
@@ -42,6 +144,511 @@ msgid "Daily Mood Score"
 msgstr ""
 
 #. module: hr_wellness_check
+#: model:ir.actions.act_window,name:hr_wellness_check.action_hr_wellness_check_wizard
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.hr_wellness_check_wizard_view_form
+msgid "Daily Wellness Check-in"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.ui.menu,name:hr_wellness_check.menu_wellness_dashboard
+msgid "Dashboard"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_check__date
+msgid "Date"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,help:hr_wellness_check.field_wellness_question__sequence
+msgid "Determines the order of questions in the UI."
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.view_wellness_dashboard_form_snapshot
+msgid "Direction"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_check__display_name
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_check_wizard__display_name
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_config__display_name
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_dashboard__display_name
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_question__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.view_wellness_dashboard_form_snapshot
+msgid "Engagement"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.hr_wellness_check_view_form
+msgid "Evaluation"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_dashboard__pulse_date
+msgid "Figures For"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.view_wellness_dashboard_form_snapshot
+msgid "Figures for"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields.selection,name:hr_wellness_check.selection__wellness_check__sentiment__happy
+msgid "Happy"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_dashboard__happy_percent
+msgid "Happy %"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.hr_wellness_check_view_graph_line
+msgid "History Track"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.hr_wellness_check_wizard_view_form
+msgid "How are you today?"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_check__id
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_check_wizard__id
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_config__id
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_dashboard__id
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_question__id
+msgid "ID"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_check_wizard__write_uid
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_config__write_uid
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_dashboard__write_uid
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_question__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_check_wizard__write_date
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_config__write_date
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_dashboard__write_date
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_question__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_res_users__last_hr_wellness_check_date
+msgid "Last Wellness Check Date"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_res_users__last_wellness_submit_date
+msgid "Last Wellness Response Date"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,help:hr_wellness_check.field_wellness_check_wizard__mood_score
+msgid "Main numerical sentiment metric (1-10)."
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.hr_wellness_check_wizard_view_form
+msgid "Maybe Later"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_dashboard__min_responses
+msgid "Min Responses"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_config__min_responses
+msgid "Minimum Number of Responses"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.hr_wellness_check_view_tree
+msgid "Mood (1-10)"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_dashboard__history_graph
+msgid "Mood History"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_check__mood_score
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.hr_wellness_check_view_form
+msgid "Mood Score (1-10)"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,help:hr_wellness_check.field_wellness_check__sentiment
+msgid "Morale derived from the mood score: sad 1-4, neutral 5-7, happy 8-10."
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.ui.menu,name:hr_wellness_check.menu_hr_wellness_checkin
+msgid "My Daily Check-in"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields.selection,name:hr_wellness_check.selection__wellness_check__sentiment__neutral
+msgid "Neutral"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_dashboard__neutral_percent
+msgid "Neutral %"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.actions.act_window,help:hr_wellness_check.action_hr_wellness_check_report
+msgid "No results to show yet"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_check_wizard__mood_score
+msgid "On a scale of 1 to 10, how are you today?"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,help:hr_wellness_check.field_wellness_question__active
+msgid "Only active questions will be included in the daily survey."
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_dashboard__participation_today
+msgid "Participants"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.view_wellness_dashboard_form_snapshot
+msgid "Pulse"
+msgstr ""
+
+#. module: hr_wellness_check
 #: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_dashboard__sign_today
 msgid "Pulse Sign"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_check_wizard__q1_label
+msgid "Q1 Label"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_check_wizard__q2_label
+msgid "Q2 Label"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_check_wizard__q3_label
+msgid "Q3 Label"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_question__name
+msgid "Question"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_check__q1_question
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.hr_wellness_check_wizard_view_form
+msgid "Question 1"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_check__q2_question
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.hr_wellness_check_wizard_view_form
+msgid "Question 2"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_check__q3_question
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.hr_wellness_check_wizard_view_form
+msgid "Question 3"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.ui.menu,name:hr_wellness_check.menu_wellness_questions
+msgid "Questions"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.hr_wellness_check_wizard_view_form
+msgid "Rate your mood from 1 (very low) to 10 (excellent)"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.ui.menu,name:hr_wellness_check.menu_wellness_report
+msgid "Reports"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_dashboard__responses_today
+msgid "Responses Today"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.view_wellness_dashboard_form_snapshot
+msgid "Responses today:"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,help:hr_wellness_check.field_wellness_config__min_responses
+msgid "Results of a day stay hidden until this many people have responded."
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields.selection,name:hr_wellness_check.selection__wellness_check__sentiment__sad
+msgid "Sad"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_dashboard__sad_percent
+msgid "Sad %"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.wellness_config_view_form
+msgid "Save"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.view_wellness_dashboard_form_snapshot
+msgid "Scale 1–10"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,help:hr_wellness_check.field_wellness_check__mood_score
+msgid "Self-reported numerical mood score from 1 (lowest) to 10 (highest)."
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.hr_wellness_check_wizard_view_form
+msgid "Send Response"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_check__sentiment
+msgid "Sentiment"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.hr_wellness_check_view_graph_pie
+msgid "Sentiment Analysis"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.view_wellness_dashboard_form_snapshot
+msgid "Sentiment Split"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_question__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.ui.menu,name:hr_wellness_check.menu_wellness_settings
+msgid "Settings"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.hr_wellness_check_wizard_view_form
+msgid "Skip Today"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,help:hr_wellness_check.field_wellness_check__date
+msgid "The date when the pulse check was completed."
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.actions.act_window,help:hr_wellness_check.action_wellness_question
+msgid "The first 3 active questions will be shown to employees."
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.constraint,message:hr_wellness_check.constraint_wellness_check_mood_score_range
+#: model:ir.model.constraint,message:hr_wellness_check.constraint_wellness_check_wizard_mood_score_range
+msgid "The mood score must be between 1 and 10."
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,help:hr_wellness_check.field_res_users__last_hr_wellness_check_date
+msgid ""
+"The most recent date the user completed a sentiment check. Used to throttle "
+"daily popups."
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,help:hr_wellness_check.field_wellness_dashboard__pulse_date
+msgid "The most recent day with enough responses."
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,help:hr_wellness_check.field_wellness_question__name
+msgid "The text of the question to ask employees."
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,field_description:hr_wellness_check.field_wellness_check__threshold_reached
+msgid "Threshold Reached"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.actions.act_window,help:hr_wellness_check.action_hr_wellness_check_report
+msgid ""
+"To protect anonymity, a day appears here once enough people have responded."
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.wellness_config_view_form
+msgid ""
+"To protect anonymity, the results of a day stay hidden until this\n"
+"                    many people have responded. The lowest possible value is 3."
+msgstr ""
+
+#. module: hr_wellness_check
+#. odoo-python
+#: code:addons/hr_wellness_check/models/hr_wellness_check.py:0
+msgid "Unsupported search on the minimum of responses."
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,help:hr_wellness_check.field_res_users__last_wellness_submit_date
+msgid "Used to accept one response per day. Not linked to the response."
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model,name:hr_wellness_check.model_res_users
+msgid "User"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.module.category,name:hr_wellness_check.module_hr_wellness_check_category
+#: model:ir.ui.menu,name:hr_wellness_check.menu_wellness_root
+msgid "Wellness"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.hr_wellness_check_view_pivot
+msgid "Wellness Analysis"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.hr_wellness_check_view_form
+msgid "Wellness Check Details"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model,name:hr_wellness_check.model_wellness_check_wizard
+msgid "Wellness Check Wizard"
+msgstr ""
+
+#. module: hr_wellness_check
+#. odoo-python
+#: code:addons/hr_wellness_check/models/wellness_dashboard.py:0
+#: model:ir.actions.act_window,name:hr_wellness_check.action_wellness_pulse_dashboard
+msgid "Wellness Dashboard"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.module.category,description:hr_wellness_check.module_hr_wellness_check_category
+msgid "Wellness Management"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:res.groups,name:hr_wellness_check.group_wellness_manager
+msgid "Wellness Manager"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model,name:hr_wellness_check.model_wellness_question
+msgid "Wellness Question"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.actions.act_window,name:hr_wellness_check.action_wellness_question
+msgid "Wellness Questions"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.actions.act_window,name:hr_wellness_check.action_hr_wellness_check_report
+msgid "Wellness Reports"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.hr_wellness_check_view_tree
+msgid "Wellness Responses"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.actions.act_window,name:hr_wellness_check.action_wellness_config
+#: model:ir.model,name:hr_wellness_check.model_wellness_config
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.wellness_config_view_form
+msgid "Wellness Settings"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model,name:hr_wellness_check.model_wellness_dashboard
+msgid "Wellness Snapshot Aggregator"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.actions.act_window,help:hr_wellness_check.action_wellness_pulse_dashboard
+msgid "Wellness figures will appear here!"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model:ir.model.fields,help:hr_wellness_check.field_wellness_check__threshold_reached
+msgid ""
+"Whether enough people responded that day to show the results. A record rule "
+"hides all other responses."
+msgstr ""
+
+#. module: hr_wellness_check
+#. odoo-python
+#: code:addons/hr_wellness_check/models/res_users.py:0
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.hr_wellness_check_wizard_view_form
+msgid "You have already checked in today. Thank you!"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.hr_wellness_check_wizard_view_form
+msgid "Your Mood Today (1–10)"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.hr_wellness_check_wizard_view_form
+msgid "Your thoughts..."
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.view_wellness_dashboard_form_snapshot
+msgid "responses."
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.view_wellness_dashboard_form_snapshot
+msgid "😊 Happy"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.view_wellness_dashboard_form_snapshot
+msgid "😐 Neutral"
+msgstr ""
+
+#. module: hr_wellness_check
+#: model_terms:ir.ui.view,arch_db:hr_wellness_check.view_wellness_dashboard_form_snapshot
+msgid "😞 Sad"
 msgstr ""
