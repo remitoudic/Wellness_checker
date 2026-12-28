@@ -1,4 +1,4 @@
-from odoo.tests.common import TransactionCase
+from odoo.tests.common import TransactionCase, new_test_user
 from odoo import fields
 
 
@@ -51,6 +51,17 @@ class TestWellnessCheck(TransactionCase):
         )
         self.assertTrue(
             self.test_user.with_user(self.test_user).check_wellness_prompt()
+        )
+
+    def test_prompt_is_for_internal_users_only(self):
+        portal = new_test_user(self.env, login="portal", groups="base.group_portal")
+        self.assertFalse(self.User.with_user(portal).check_wellness_prompt())
+
+    def test_prompt_script_is_loaded(self):
+        paths = self.env["ir.asset"]._get_asset_paths("web.assets_backend", {})
+        self.assertIn(
+            "/hr_wellness_check/static/src/js/hr_wellness_check_service.esm.js",
+            [path[0] for path in paths],
         )
 
     def test_sentiment_edge_cases(self):

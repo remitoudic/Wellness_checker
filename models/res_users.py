@@ -46,8 +46,8 @@ class ResUsers(models.Model):
         1. The user is logged in (not a public/portal user).
         2. The user has not yet completed a check today.
         """
-        # Exclude bot users and unauthorized users
-        if self.env.user.id == self.env.ref("base.public_user").id:
+        # Portal and public users are not employees
+        if not self.env.user._is_internal():
             return False
 
         today = fields.Date.context_today(self)
