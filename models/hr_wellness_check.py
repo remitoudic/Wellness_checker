@@ -9,7 +9,8 @@ class WellnessCheck(models.Model):
 
     This model stores daily sentiment feedback from employees. To maintain
     strict anonymity, this model is deliberately NOT linked to the res.users
-    or hr.employee models via Many2one fields.
+    or hr.employee models via Many2one fields. Access logging is disabled too,
+    as it would store the author and the exact time of each response.
 
     The records are processed using a simple keyword-based sentiment engine
     to provide HR with aggregate insights into workplace morale.
@@ -18,6 +19,7 @@ class WellnessCheck(models.Model):
     _name = "wellness.check"
     _description = "Anonymous Wellness Check-in"
     _order = "date desc"
+    _log_access = False
 
     date = fields.Date(
         default=fields.Date.context_today,

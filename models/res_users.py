@@ -18,7 +18,23 @@ class ResUsers(models.Model):
             "The most recent date the user completed a sentiment check. "
             "Used to throttle daily popups."
         ),
+        groups="base.group_system",
     )
+
+    def _mark_wellness_check_done(self):
+        """Store today's date without updating the user's write_date.
+
+        The exact time of a check-in, compared with the order of the responses,
+        could reveal who wrote which one.
+        """
+        self.ensure_one()
+        fname = "last_hr_wellness_check_date"
+        self.flush_recordset([fname])
+        self.env.cr.execute(
+            "UPDATE res_users SET last_hr_wellness_check_date = %s WHERE id = %s",
+            (fields.Date.context_today(self), self.id),
+        )
+        self.invalidate_recordset([fname])
 
     @api.model
     def check_wellness_prompt(self):

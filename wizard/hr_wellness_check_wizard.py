@@ -1,7 +1,7 @@
 from odoo import api, fields, models
 
 
-class WellnessCheckWizard(models.Model):
+class WellnessCheckWizard(models.TransientModel):
     """
     Daily Wellness Pulse Check Wizard.
 
@@ -10,7 +10,7 @@ class WellnessCheckWizard(models.Model):
     and presents them to the employee.
 
     Data Privacy: After the survey is submitted, the logic creates a
-    disconnected "wellness.check" record to ensure anonymity.
+    disconnected "wellness.check" record and deletes its own copy of the answers.
     """
 
     _name = "wellness.check.wizard"
@@ -65,8 +65,11 @@ class WellnessCheckWizard(models.Model):
         Submits the survey and ensures anonymity.
         1. Creates a disconnected wellness.check record.
         2. Marks the user's login date to prevent multiple prompts today.
+        3. Deletes the wizard, which is linked to its author.
         """
-        self.env["wellness.check"].create(
+        self.ensure_one()
+        # Employees have no access to the responses, not even their own.
+        self.env["wellness.check"].sudo().create(
             {
                 "q1_answer": self.q1_answer,
                 "q2_answer": self.q2_answer,
@@ -74,8 +77,8 @@ class WellnessCheckWizard(models.Model):
                 "mood_score": self.mood_score or 5,
             }
         )
-        # Record completion to stop daily popups
-        self.env.user.last_hr_wellness_check_date = fields.Date.context_today(self)
+        self.env.user._mark_wellness_check_done()
+        self.sudo().unlink()
         return {"type": "ir.actions.act_window_close"}
 
     def action_skip(self):
@@ -83,5 +86,7 @@ class WellnessCheckWizard(models.Model):
         Dismisses the survey for the current day.
         Marks the day as "checked" but does not create a sentiment record.
         """
-        self.env.user.last_hr_wellness_check_date = fields.Date.context_today(self)
+        self.ensure_one()
+        self.env.user._mark_wellness_check_done()
+        self.sudo().unlink()
         return {"type": "ir.actions.act_window_close"}
