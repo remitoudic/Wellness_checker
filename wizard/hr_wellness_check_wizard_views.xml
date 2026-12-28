@@ -5,20 +5,20 @@
         <field name="model">wellness.check.wizard</field>
         <field name="arch" type="xml">
             <form string="Daily Wellness Check-in">
-                <header>
-                    <button name="action_submit" string="Submit" type="object" class="btn-primary"/>
-                    <button name="action_skip" string="Skip" type="object" class="btn-secondary"/>
-                </header>
                 <sheet>
-                    <div class="oe_title">
+                    <field name="already_submitted" invisible="1"/>
+                    <div class="alert alert-success" role="status" invisible="not already_submitted">
+                        You have already checked in today. Thank you!
+                    </div>
+                    <div class="oe_title" invisible="already_submitted">
                         <h1>How are you today?</h1>
                     </div>
-                    <group>
+                    <group invisible="already_submitted">
                         <field name="mood_score" string="Your Mood Today (1–10)"
                                widget="integer"
                                help="Rate your mood from 1 (very low) to 10 (excellent)"/>
                     </group>
-                    <group>
+                    <group invisible="already_submitted">
                         <label for="q1_answer" string="Question 1" invisible="not q1_label"/>
                         <div invisible="not q1_label">
                            <p><field name="q1_label" readonly="1" force_save="1" nolabel="1" class="fw-bold"/></p>
@@ -39,8 +39,10 @@
                     </group>
                 </sheet>
                 <footer>
-                    <button name="action_submit" string="Send Response" type="object" class="btn-primary"/>
-                    <button name="action_skip" string="Maybe Later" type="object" class="btn-link"/>
+                    <button name="action_submit" string="Send Response" type="object" class="btn-primary" invisible="already_submitted"/>
+                    <button string="Maybe Later" special="cancel" class="btn-secondary" invisible="already_submitted"/>
+                    <button name="action_skip" string="Skip Today" type="object" class="btn-link" invisible="already_submitted"/>
+                    <button string="Close" special="cancel" class="btn-secondary" invisible="not already_submitted"/>
                 </footer>
             </form>
         </field>
