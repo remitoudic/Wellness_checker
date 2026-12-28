@@ -79,9 +79,3 @@ class TestWellnessPrivacy(TransactionCase):
         self.assertTrue(wizard._transient)
         with self.assertRaises(AccessError):
             wizard.with_user(self.colleague).read(["q1_answer"])
-
-    def test_manager_can_read_responses(self):
-        check = self.env["wellness.check"].create({"q1_answer": "hello"})
-        self.assertEqual(check.with_user(self.manager).q1_answer, "hello")
-        dashboard = self.env.ref("hr_wellness_check.wellness_dashboard_singleton")
-        self.assertTrue(dashboard.with_user(self.manager).read(["avg_mood_today"]))

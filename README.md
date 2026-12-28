@@ -25,6 +25,7 @@ In a modern workplace, understanding the emotional state of a workforce is key t
 ### 3. HR Wellness Dashboard
 - **Visual Analytics**: Interactive charts (pie charts, line graphs) to visualize organizational happiness over time.
 - **Trend Identification**: Spot morale dips or peaks immediately!
+- **Minimum Number of Responses**: a day's results stay hidden, also in reports and exports, until 5 people have responded. Wellness Managers can change this under Configuration > Settings (at least 3).
 - **Anonymity by Design**: Focuses on collective data trends rather than individual monitoring, encouraging honest feedback.
 
 <p align="center">

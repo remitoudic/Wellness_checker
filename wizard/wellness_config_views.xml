@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="wellness_config_view_form" model="ir.ui.view">
+        <field name="name">wellness.config.form</field>
+        <field name="model">wellness.config</field>
+        <field name="arch" type="xml">
+            <form string="Wellness Settings">
+                <group>
+                    <field name="min_responses"/>
+                </group>
+                <p class="text-muted">
+                    To protect anonymity, the results of a day stay hidden until this
+                    many people have responded. The lowest possible value is 3.
+                </p>
+                <footer>
+                    <button name="action_save" string="Save" type="object" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_wellness_config" model="ir.actions.act_window">
+        <field name="name">Wellness Settings</field>
+        <field name="res_model">wellness.config</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

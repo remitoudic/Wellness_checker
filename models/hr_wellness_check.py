@@ -1,6 +1,12 @@
 import datetime
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
+from odoo.exceptions import UserError
+
+MIN_RESPONSES_PARAM = "hr_wellness_check.min_responses"
+MIN_RESPONSES_DEFAULT = 5
+# Below this, results always say too much about individuals
+MIN_RESPONSES_FLOOR = 3
 
 
 class WellnessCheck(models.Model):
@@ -51,6 +57,13 @@ class WellnessCheck(models.Model):
         help="Morale derived from the mood score: sad 1-4, neutral 5-7, happy 8-10.",
     )
 
+    threshold_reached = fields.Boolean(
+        compute="_compute_threshold_reached",
+        search="_search_threshold_reached",
+        help="Whether enough people responded that day to show the results. "
+        "A record rule hides all other responses.",
+    )
+
     _sql_constraints = [
         (
             "mood_score_range",
@@ -58,6 +71,10 @@ class WellnessCheck(models.Model):
             "The mood score must be between 1 and 10.",
         ),
     ]
+
+    def _compute_display_name(self):
+        for record in self:
+            record.display_name = _("Anonymous Response")
 
     @api.depends("mood_score")
     def _compute_sentiment(self):
@@ -69,6 +86,41 @@ class WellnessCheck(models.Model):
                 record.sentiment = "neutral"
             else:
                 record.sentiment = "sad"
+
+    @api.model
+    def _get_min_responses(self):
+        """Return how many responses a day needs before its results are shown."""
+        value = (
+            self.env["ir.config_parameter"]
+            .sudo()
+            .get_param(MIN_RESPONSES_PARAM, MIN_RESPONSES_DEFAULT)
+        )
+        try:
+            return max(int(value), MIN_RESPONSES_FLOOR)
+        except (TypeError, ValueError):
+            return MIN_RESPONSES_DEFAULT
+
+    @api.model
+    def _get_visible_dates(self):
+        groups = self.sudo()._read_group(
+            [("date", "!=", False)],
+            groupby=["date:day"],
+            having=[("__count", ">=", self._get_min_responses())],
+        )
+        return [day for (day,) in groups]
+
+    def _compute_threshold_reached(self):
+        dates = set(self._get_visible_dates())
+        for record in self:
+            record.threshold_reached = record.date in dates
+
+    def _search_threshold_reached(self, operator, value):
+        if operator not in ("=", "!="):
+            raise UserError(_("Unsupported search on the minimum of responses."))
+        dates = self._get_visible_dates()
+        if (operator == "=") == bool(value):
+            return [("date", "in", dates)]
+        return ["|", ("date", "=", False), ("date", "not in", dates)]
 
     @api.model
     def get_wellness_stats(self):

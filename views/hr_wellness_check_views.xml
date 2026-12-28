@@ -5,7 +5,7 @@
         <field name="name">wellness.check.graph.pie</field>
         <field name="model">wellness.check</field>
         <field name="arch" type="xml">
-            <graph string="Sentiment Analysis" type="pie" sample="1">
+            <graph string="Sentiment Analysis" type="pie">
                 <field name="sentiment"/>
             </graph>
         </field>
@@ -16,7 +16,7 @@
         <field name="name">wellness.check.graph.line</field>
         <field name="model">wellness.check</field>
         <field name="arch" type="xml">
-            <graph string="History Track" type="line" sample="1">
+            <graph string="History Track" type="line">
                 <field name="date" interval="day"/>
                 <field name="mood_score" type="measure"/>
             </graph>
@@ -28,7 +28,7 @@
         <field name="name">wellness.check.pivot</field>
         <field name="model">wellness.check</field>
         <field name="arch" type="xml">
-            <pivot string="Wellness Analysis" sample="1">
+            <pivot string="Wellness Analysis">
                 <field name="date" interval="day" type="row"/>
                 <field name="sentiment" type="col"/>
                 <field name="mood_score" type="measure"/>
@@ -90,16 +90,17 @@
 
     <!-- Action -->
     <record id="action_hr_wellness_check_report" model="ir.actions.act_window">
-        <field name="name">Wellness Dashboard</field>
+        <field name="name">Wellness Reports</field>
         <field name="res_model">wellness.check</field>
         <field name="view_mode">graph,pivot,list,form</field>
-        <field name="context">{}</field>
+        <!-- Hidden days must not appear as a mood of 0 -->
+        <field name="context">{'fill_temporal': 0}</field>
         <field name="help" type="html">
           <p class="o_view_nocontent_smiling_face">
-            Everything is looking great!
+            No results to show yet
           </p>
           <p>
-            Insights will appear once employees start sharing their daily feedback.
+            To protect anonymity, a day appears here once enough people have responded.
           </p>
         </field>
     </record>

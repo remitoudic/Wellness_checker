@@ -20,8 +20,10 @@ class WellnessDashboard(models.Model):
     pulse_date = fields.Date(
         string="Figures For",
         compute="_compute_pulse",
-        help="Today, or the most recent day with responses.",
+        help="The most recent day with enough responses.",
     )
+    responses_today = fields.Integer(compute="_compute_pulse")
+    min_responses = fields.Integer(compute="_compute_pulse")
     participation_today = fields.Integer(
         string="Participants", compute="_compute_pulse"
     )
@@ -42,18 +44,19 @@ class WellnessDashboard(models.Model):
         for record in self:
             record.display_name = _("Wellness Dashboard")
 
-    def _get_pulse_date(self):
-        """Return today, or the most recent day with responses."""
-        today = fields.Date.context_today(self)
-        latest = self.env["wellness.check"].search(
-            [("date", "<=", today)], order="date desc", limit=1
-        )
-        return latest.date or today
-
     def _compute_pulse(self):
-        pulse_date = self._get_pulse_date()
+        Check = self.env["wellness.check"]
+        today = fields.Date.context_today(self)
+        # The number of responses is no secret, only their content is
+        self.responses_today = Check.sudo().search_count([("date", "=", today)])
+        self.min_responses = Check._get_min_responses()
+        pulse_date = Check.search(
+            [("date", "<=", today), ("threshold_reached", "=", True)],
+            order="date desc",
+            limit=1,
+        ).date
         groups = self.env["wellness.check"]._read_group(
-            [("date", "=", pulse_date)],
+            [("date", "=", pulse_date), ("threshold_reached", "=", True)],
             groupby=["sentiment"],
             aggregates=["__count", "mood_score:sum"],
         )
@@ -75,7 +78,11 @@ class WellnessDashboard(models.Model):
     def _compute_history_graph(self):
         today = fields.Date.context_today(self)
         groups = self.env["wellness.check"]._read_group(
-            [("date", ">", today - timedelta(days=HISTORY_DAYS)), ("date", "<=", today)],
+            [
+                ("date", ">", today - timedelta(days=HISTORY_DAYS)),
+                ("date", "<=", today),
+                ("threshold_reached", "=", True),
+            ],
             groupby=["date:day"],
             aggregates=["mood_score:avg"],
             order="date:day",

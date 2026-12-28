@@ -18,4 +18,11 @@
         <field name="model_id" ref="model_wellness_check_wizard"/>
         <field name="domain_force">[('create_uid', '=', user.id)]</field>
     </record>
+
+    <!-- For everyone: also covers reports, exports and the API -->
+    <record id="wellness_check_threshold_rule" model="ir.rule">
+        <field name="name">Wellness responses: only days with enough responses</field>
+        <field name="model_id" ref="model_wellness_check"/>
+        <field name="domain_force">[('threshold_reached', '=', True)]</field>
+    </record>
 </odoo>
