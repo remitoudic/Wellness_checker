@@ -8,7 +8,13 @@
         <field name="arch" type="xml">
             <form create="0" edit="0" delete="0">
                 <sheet>
-                    <h2>Figures for <field name="pulse_date" readonly="1" class="d-inline"/></h2>
+                    <field name="responses_today" invisible="1"/>
+                    <div class="alert alert-info" role="status" invisible="responses_today &gt;= min_responses">
+                        Responses today: <field name="responses_today" readonly="1" class="d-inline"/>.
+                        To protect anonymity, a day's results appear from
+                        <field name="min_responses" readonly="1" class="d-inline"/> responses.
+                    </div>
+                    <h2 invisible="not pulse_date">Figures for <field name="pulse_date" readonly="1" class="d-inline"/></h2>
                     <!-- KPI Cards Section -->
                     <div style="display:flex; flex-wrap:wrap; gap:16px; width:100%; align-items:stretch; padding: 8px 0; margin-bottom: 24px;">
 

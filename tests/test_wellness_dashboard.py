@@ -1,5 +1,6 @@
 import json
 from datetime import timedelta
+from unittest.mock import patch
 
 from odoo import fields
 from odoo.exceptions import AccessError
@@ -18,6 +19,10 @@ class TestWellnessDashboard(TransactionCase):
         cls.employee = new_test_user(cls.env, login="wellness_employee")
         cls.Check = cls.env["wellness.check"]
         cls.Check.search([]).unlink()
+        # The minimum number of responses has its own tests
+        cls.startClassPatcher(
+            patch.object(type(cls.Check), "_get_min_responses", lambda self: 1)
+        )
         cls.dashboard = cls.env.ref(
             "hr_wellness_check.wellness_dashboard_singleton"
         ).with_user(cls.manager)
@@ -61,7 +66,7 @@ class TestWellnessDashboard(TransactionCase):
 
     def test_empty(self):
         self.dashboard.invalidate_recordset()
-        self.assertEqual(self.dashboard.pulse_date, self.today)
+        self.assertFalse(self.dashboard.pulse_date)
         self.assertEqual(self.dashboard.participation_today, 0)
         self.assertEqual(self.dashboard.avg_mood_today, 0)
         self.assertEqual(json.loads(self.dashboard.history_graph)[0]["values"], [])
