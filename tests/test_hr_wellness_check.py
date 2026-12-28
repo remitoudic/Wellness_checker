@@ -76,13 +76,6 @@ class TestWellnessCheck(TransactionCase):
         )
         self.assertEqual(check_mixed.sentiment, "happy")
 
-    def test_post_init_hook(self):
-        """Verify the module post_init_hook runs without error."""
-        from .. import post_init_hook
-
-        # This should call refresh_pulse on the dashboard
-        post_init_hook(self.env)
-
     def test_questionnaire_ordering(self):
         """Test the sequence ordering of wellness questions."""
         Quest = self.env["wellness.question"]

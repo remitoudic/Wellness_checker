@@ -19,7 +19,6 @@
     </record>
 
     <!-- Permanent Dashboard Singletons -->
-    <record id="wellness_dashboard_singleton" model="wellness.dashboard">
-        <!-- Fields are computed automatically, we just need the record to exist -->
-    </record>
+    <!-- Fields are computed, the record only needs to exist -->
+    <record id="wellness_dashboard_singleton" model="wellness.dashboard"/>
 </odoo>
