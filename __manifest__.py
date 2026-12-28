@@ -1,6 +1,6 @@
 {
     "name": "HR Wellness Check",
-    "version": "18.0.1.4.0",
+    "version": "18.0.1.5.0",
     "summary": "Empowering HR with Daily Wellness Insights",
     "category": "Human Resources",
     "author": "Odoo Community Association (OCA), Remi Toudic",

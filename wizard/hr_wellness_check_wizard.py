@@ -23,6 +23,11 @@ class WellnessCheckWizard(models.TransientModel):
         )
         return questions
 
+    already_submitted = fields.Boolean(
+        default=lambda self: self.env.user._has_submitted_wellness_today(),
+        readonly=True,
+    )
+
     # Labels populated dynamically during default_get
     q1_label = fields.Char()
     q2_label = fields.Char()
@@ -59,11 +64,12 @@ class WellnessCheckWizard(models.TransientModel):
     def action_submit(self):
         """
         Submits the survey and ensures anonymity.
-        1. Creates a disconnected wellness.check record.
-        2. Marks the user's login date to prevent multiple prompts today.
+        1. Refuses a second response on the same day, and stops today's prompts.
+        2. Creates a disconnected wellness.check record.
         3. Deletes the wizard, which is linked to its author.
         """
         self.ensure_one()
+        self.env.user._mark_wellness_check_done(submitted=True)
         # Employees have no access to the responses, not even their own.
         self.env["wellness.check"].sudo().create(
             {
@@ -76,7 +82,6 @@ class WellnessCheckWizard(models.TransientModel):
                 "mood_score": self.mood_score,
             }
         )
-        self.env.user._mark_wellness_check_done()
         self.sudo().unlink()
         return {"type": "ir.actions.act_window_close"}
 

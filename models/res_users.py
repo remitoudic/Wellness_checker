@@ -1,4 +1,5 @@
-from odoo import api, fields, models
+from odoo import _, api, fields, models
+from odoo.exceptions import UserError
 
 
 class ResUsers(models.Model):
@@ -21,20 +22,50 @@ class ResUsers(models.Model):
         groups="base.group_system",
     )
 
-    def _mark_wellness_check_done(self):
+    last_wellness_submit_date = fields.Date(
+        string="Last Wellness Response Date",
+        help="Used to accept one response per day. Not linked to the response.",
+        groups="base.group_system",
+    )
+
+    def _mark_wellness_check_done(self, submitted=False):
         """Store today's date without updating the user's write_date.
 
         The exact time of a check-in, compared with the order of the responses,
         could reveal who wrote which one.
+
+        :param submitted: whether a response is sent, which is allowed once a day
         """
         self.ensure_one()
-        fname = "last_hr_wellness_check_date"
-        self.flush_recordset([fname])
-        self.env.cr.execute(
-            "UPDATE res_users SET last_hr_wellness_check_date = %s WHERE id = %s",
-            (fields.Date.context_today(self), self.id),
-        )
-        self.invalidate_recordset([fname])
+        today = fields.Date.context_today(self)
+        fnames = ["last_hr_wellness_check_date", "last_wellness_submit_date"]
+        self.flush_recordset(fnames)
+        if submitted:
+            # Checked and set in one query, so that two tabs cannot both send
+            self.env.cr.execute(
+                """
+                UPDATE res_users
+                   SET last_hr_wellness_check_date = %(today)s,
+                       last_wellness_submit_date = %(today)s
+                 WHERE id = %(user_id)s
+                   AND (last_wellness_submit_date IS NULL
+                        OR last_wellness_submit_date < %(today)s)
+                """,
+                {"today": today, "user_id": self.id},
+            )
+            if not self.env.cr.rowcount:
+                raise UserError(_("You have already checked in today. Thank you!"))
+        else:
+            self.env.cr.execute(
+                "UPDATE res_users SET last_hr_wellness_check_date = %s WHERE id = %s",
+                (today, self.id),
+            )
+        self.invalidate_recordset(fnames)
+
+    def _has_submitted_wellness_today(self):
+        self.ensure_one()
+        last = self.sudo().last_wellness_submit_date
+        return bool(last and last >= fields.Date.context_today(self))
 
     @api.model
     def check_wellness_prompt(self):

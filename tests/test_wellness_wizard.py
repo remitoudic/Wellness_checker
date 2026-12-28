@@ -1,5 +1,6 @@
 from odoo.tests.common import TransactionCase
 from odoo import fields
+from odoo.exceptions import UserError
 
 
 class TestWellnessWizard(TransactionCase):
@@ -73,7 +74,6 @@ class TestWellnessWizard(TransactionCase):
                 shown = min(count, 3)
                 expected = [f"Active {n}" for n in range(shown)]
                 self.assertEqual(labels, expected + [False] * (3 - shown))
-                wizard.action_submit()
             Question.create({"name": f"Active {count}", "sequence": count})
 
     def test_question_is_kept_with_answer(self):
@@ -84,3 +84,25 @@ class TestWellnessWizard(TransactionCase):
         self.env["wellness.question"].search([("name", "=", "Q1")]).name = "Changed"
         self.assertEqual(check.q1_question, "Q1")
         self.assertEqual(check.q1_answer, "Yes")
+
+    def test_one_submission_per_day(self):
+        self.assertFalse(self.Wizard.create({}).already_submitted)
+        second = self.Wizard.create({})
+        self.Wizard.create({"mood_score": 7}).action_submit()
+        self.assertTrue(self.Wizard.create({}).already_submitted)
+        count = self.Check.search_count([])
+        with self.assertRaises(UserError):
+            second.action_submit()
+        self.assertEqual(self.Check.search_count([]), count)
+
+        # The next day, a new response is accepted
+        yesterday = fields.Date.subtract(fields.Date.context_today(second), days=1)
+        self.User.last_wellness_submit_date = yesterday
+        second.action_submit()
+        self.assertEqual(self.Check.search_count([]), count + 1)
+
+    def test_submit_after_skip(self):
+        self.Wizard.create({}).action_skip()
+        wizard = self.Wizard.create({})
+        self.assertFalse(wizard.already_submitted)
+        wizard.action_submit()

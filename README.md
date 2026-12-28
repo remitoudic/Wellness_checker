@@ -14,6 +14,7 @@ In a modern workplace, understanding the emotional state of a workforce is key t
 
 ### 1. Daily Wellness Pulse
 - **Automatic Login Popup**: Upon the first login of the day, employees are greeted with a friendly wellness wizard.
+- **Respectful Prompts**: "Maybe Later" asks again when Odoo is next opened, "Skip Today" waits until tomorrow. One response per person per day.
 - **Mood Tracking**: A score from 1 to 10 for quick sentiment reporting.
 - **Open Feedback**: Three targeted questions to capture qualitative data on performance, stress, and general happiness.
 
