@@ -1,60 +1,100 @@
-from odoo.tests.common import TransactionCase
+import json
+from datetime import timedelta
+
 from odoo import fields
+from odoo.exceptions import AccessError
+from odoo.tests.common import TransactionCase, new_test_user
 
 
 class TestWellnessDashboard(TransactionCase):
-    def setUp(self):
-        super(TestWellnessDashboard, self).setUp()
-        self.Dashboard = self.env["wellness.dashboard"]
-        self.Check = self.env["wellness.check"]
-
-        # Ensure we work with the singleton
-        self.singleton = self.Dashboard.search([], limit=1)
-        if not self.singleton:
-            self.singleton = self.Dashboard.create({})
-
-    def test_dashboard_stats_calculation(self):
-        """Verify that dashboard stats summarize daily activity correctly."""
-        today = fields.Date.today()
-
-        # Create different sentiments
-        self.Check.create({"mood_score": 10, "sentiment": "happy", "date": today})
-        self.Check.create({"mood_score": 5, "sentiment": "neutral", "date": today})
-        self.Check.create({"mood_score": 3, "sentiment": "sad", "date": today})
-
-        stats = self.Check.get_wellness_stats()
-
-        # 3 participants, avg mood: (10+5+3)/3 = 6.0
-        self.assertEqual(stats["participation_today"], 3)
-        self.assertEqual(stats["avg_mood_today"], 6.0)
-        self.assertEqual(stats["sign"], "=")  # happy count == sad count
-
-    def test_pulse_refresh_logic(self):
-        """Test the manual refresh logic in the dashboard record."""
-        self.Check.create({"mood_score": 10, "sentiment": "happy"})
-
-        # Trigger refresh
-        self.singleton._refresh_pulse()
-
-        self.assertEqual(self.singleton.participation_today, 1)
-        self.assertEqual(self.singleton.avg_mood_today, 10.0)
-        self.assertEqual(self.singleton.sign_today, "+")
-
-    def test_pulse_sign_logic(self):
-        """Verify the pulse sign logic based on sentiment dominancy."""
-        # Dominant Happy: (+)
-        self.Check.create(
-            {"mood_score": 10, "sentiment": "happy", "date": fields.Date.today()}
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.manager = new_test_user(
+            cls.env,
+            login="wellness_manager",
+            groups="hr_wellness_check.group_wellness_manager",
         )
-        self.singleton._refresh_pulse()
-        self.assertEqual(self.singleton.sign_today, "+")
+        cls.employee = new_test_user(cls.env, login="wellness_employee")
+        cls.Check = cls.env["wellness.check"]
+        cls.Check.search([]).unlink()
+        cls.dashboard = cls.env.ref(
+            "hr_wellness_check.wellness_dashboard_singleton"
+        ).with_user(cls.manager)
+        cls.today = fields.Date.context_today(cls.dashboard)
 
-        # Dominant Sad: (-)
-        self.Check.create(
-            {"mood_score": 2, "sentiment": "sad", "date": fields.Date.today()}
+    def _add(self, *scores, days_ago=0):
+        date = self.today - timedelta(days=days_ago)
+        self.Check.create([{"mood_score": score, "date": date} for score in scores])
+        self.dashboard.invalidate_recordset()
+
+    def test_figures(self):
+        self._add(10, 9, 5, 3)
+        self.assertEqual(self.dashboard.pulse_date, self.today)
+        self.assertEqual(self.dashboard.participation_today, 4)
+        self.assertEqual(self.dashboard.avg_mood_today, 6.8)
+        self.assertEqual(self.dashboard.sign_today, "+")
+        self.assertEqual(self.dashboard.happy_percent, 50)
+        self.assertEqual(self.dashboard.neutral_percent, 25)
+        self.assertEqual(self.dashboard.sad_percent, 25)
+
+    def test_sign(self):
+        self._add(10, 2)
+        self.assertEqual(self.dashboard.sign_today, "=")
+        self._add(2)
+        self.assertEqual(self.dashboard.sign_today, "-")
+
+    def test_percentages_add_up(self):
+        self._add(10, 5, 2)
+        self.assertEqual(
+            self.dashboard.happy_percent
+            + self.dashboard.neutral_percent
+            + self.dashboard.sad_percent,
+            100,
         )
-        self.Check.create(
-            {"mood_score": 2, "sentiment": "sad", "date": fields.Date.today()}
+
+    def test_falls_back_to_latest_day(self):
+        self._add(8, days_ago=5)
+        self._add(2, days_ago=2)
+        self.assertEqual(self.dashboard.pulse_date, self.today - timedelta(days=2))
+        self.assertEqual(self.dashboard.participation_today, 1)
+
+    def test_empty(self):
+        self.dashboard.invalidate_recordset()
+        self.assertEqual(self.dashboard.pulse_date, self.today)
+        self.assertEqual(self.dashboard.participation_today, 0)
+        self.assertEqual(self.dashboard.avg_mood_today, 0)
+        self.assertEqual(json.loads(self.dashboard.history_graph)[0]["values"], [])
+
+    def test_history(self):
+        self._add(1, days_ago=40)
+        self._add(4, 6, days_ago=2)
+        self._add(9)
+        values = json.loads(self.dashboard.history_graph)[0]["values"]
+        self.assertEqual([value["value"] for value in values], [5, 9])
+
+    def test_dashboard_is_read_only(self):
+        self.dashboard.check_access("read")
+        for operation in ("write", "create", "unlink"):
+            with self.assertRaises(AccessError):
+                self.dashboard.check_access(operation)
+
+    def test_menus(self):
+        def visible(user):
+            menus = self.env["ir.ui.menu"].with_user(user)._visible_menu_ids()
+            names = ("dashboard", "report", "config", "questions")
+            return {
+                name
+                for name in names
+                if self.env.ref(f"hr_wellness_check.menu_wellness_{name}").id in menus
+            }
+
+        checkin = self.env.ref("hr_wellness_check.menu_hr_wellness_checkin")
+        self.assertFalse(visible(self.employee))
+        self.assertIn(
+            checkin.id,
+            self.env["ir.ui.menu"].with_user(self.employee)._visible_menu_ids(),
         )
-        self.singleton._refresh_pulse()
-        self.assertEqual(self.singleton.sign_today, "-")
+        self.assertEqual(
+            visible(self.manager), {"dashboard", "report", "config", "questions"}
+        )

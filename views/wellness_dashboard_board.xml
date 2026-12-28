@@ -8,6 +8,7 @@
         <field name="arch" type="xml">
             <form create="0" edit="0" delete="0">
                 <sheet>
+                    <h2>Figures for <field name="pulse_date" readonly="1" class="d-inline"/></h2>
                     <!-- KPI Cards Section -->
                     <div style="display:flex; flex-wrap:wrap; gap:16px; width:100%; align-items:stretch; padding: 8px 0; margin-bottom: 24px;">
 
@@ -18,7 +19,7 @@
                                 <div style="font-size:2.8rem; font-weight:800; color:#008080; line-height:1;">
                                     <field name="participation_today" readonly="1"/>
                                 </div>
-                                <div style="font-size:0.75rem; color:#9ca3af; margin-top:6px;">Check-ins Today</div>
+                                <div style="font-size:0.75rem; color:#9ca3af; margin-top:6px;">Check-ins</div>
                             </div>
                         </div>
 
@@ -72,8 +73,8 @@
 
                     <!-- History Graph Section (Replacing board.board action) -->
                     <div style="background:#fff; border-radius:16px; border:1px solid #e5e7eb; box-shadow:0 1px 4px rgba(0,0,0,0.07); padding:24px;">
-                        <h3 style="font-size:1.1rem; color:#374151; font-weight:700; margin-bottom:16px;">History Track: Team Evolution</h3>
-                        <field name="history_ids" widget="graph" groups="hr.group_hr_user"/>
+                        <h3 style="font-size:1.1rem; color:#374151; font-weight:700; margin-bottom:16px;">Average Mood per Day (last 30 days)</h3>
+                        <field name="history_graph" widget="dashboard_graph" graph_type="bar" nolabel="1"/>
                     </div>
                 </sheet>
             </form>
@@ -88,7 +89,7 @@
         <field name="view_id" ref="view_wellness_dashboard_form_snapshot"/>
         <field name="res_id" ref="hr_wellness_check.wellness_dashboard_singleton"/>
         <field name="help" type="html">
-            <p class="o_view_nocontent_smiling_face">Real-time pulse stats will appear here!</p>
+            <p class="o_view_nocontent_smiling_face">Wellness figures will appear here!</p>
         </field>
     </record>
 </odoo>
