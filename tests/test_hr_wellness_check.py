@@ -69,7 +69,9 @@ class TestWellnessCheck(TransactionCase):
         )
 
     def test_prompt_is_for_internal_users_only(self):
-        portal = new_test_user(self.env, login="portal", groups="base.group_portal")
+        portal = new_test_user(
+            self.env, login="wellness_portal", groups="base.group_portal"
+        )
         self.assertFalse(self.User.with_user(portal).check_wellness_prompt())
 
     def test_prompt_script_is_loaded(self):

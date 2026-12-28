@@ -26,7 +26,7 @@ In a modern workplace, understanding the emotional state of a workforce is key t
 - **Visual Analytics**: Interactive charts (pie charts, line graphs) to visualize organizational happiness over time.
 - **Trend Identification**: Spot morale dips or peaks immediately!
 - **Minimum Number of Responses**: a day's results stay hidden, also in reports and exports, until 5 people have responded. Wellness Managers can change this under Configuration > Settings (at least 3).
-- **Anonymity by Design**: Focuses on collective data trends rather than individual monitoring, encouraging honest feedback.
+- **Anonymity by Design**: responses store neither their author nor their exact time.
 
 <p align="center">
   <img src="static/description/screenshot_dashboard.png" alt="WellnessCheck Dashboard" width="800"/>
@@ -41,7 +41,7 @@ In a modern workplace, understanding the emotional state of a workforce is key t
 1. Place this repository in a folder named `hr_wellness_check` inside your Odoo `addons` directory.
 2. Update the App List in Odoo and search for "HR Wellness Check".
 3. Install the module.
-4. Ensure employees have the necessary permissions assigned via the "Human Resources" access groups.
+4. Add HR staff to the "Wellness Manager" group so they can see the dashboard and reports. Employees need no extra rights.
 
 ### Coming from `wellness_check`
 
@@ -55,14 +55,17 @@ automatically, and uninstalling `wellness_check` deletes its data. Back up first
 
 - **Dependencies**: `base`, `web`, `hr`.
 - **Framework**: Developed for Odoo 18.
-- **Backend Service**: Uses a JavaScript service (`hr_wellness_check_service.esm.js`) to trigger the check-in wizard asynchronously after login.
+- **Popup**: a small JavaScript service (`hr_wellness_check_service.esm.js`) opens the check-in when the web client starts.
+- **Tests**: run on every pull request by GitHub Actions (`.github/workflows/test.yml`).
 
 ---
 
 ## 📁 Project Structure
 
 - `models/` : Defines the data structure for wellness records and question templates.
-- `wizard/` : Contains the logic and view for the daily popup survey.
+- `wizard/` : Contains the daily check-in form and the settings form.
+- `migrations/` : Upgrades existing databases. The upgrade to 18.0.1.1.0 permanently deletes the author and time of old responses.
+- `demo/` : Sample responses for demo databases.
 - `static/src/js/` : Handles the client-side trigger logic for the login survey.
 - `views/` : Dashboard, form, and tree views for HR oversight.
 
