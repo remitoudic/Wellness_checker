@@ -45,8 +45,11 @@
                 <field name="date"/>
                 <field name="mood_score" string="Mood (1-10)"/>
                 <field name="sentiment" widget="badge" decoration-success="sentiment == 'happy'" decoration-warning="sentiment == 'neutral'" decoration-danger="sentiment == 'sad'"/>
+                <field name="q1_question" optional="hide"/>
                 <field name="q1_answer" optional="show"/>
+                <field name="q2_question" optional="hide"/>
                 <field name="q2_answer" optional="hide"/>
+                <field name="q3_question" optional="hide"/>
                 <field name="q3_answer" optional="hide"/>
             </list>
         </field>
@@ -71,9 +74,12 @@
                     <notebook>
                         <page string="Answers" name="answers">
                             <group>
-                                <field name="q1_answer" readonly="1"/>
-                                <field name="q2_answer" readonly="1"/>
-                                <field name="q3_answer" readonly="1"/>
+                                <field name="q1_question" readonly="1" invisible="not q1_question"/>
+                                <field name="q1_answer" readonly="1" invisible="not q1_question and not q1_answer"/>
+                                <field name="q2_question" readonly="1" invisible="not q2_question"/>
+                                <field name="q2_answer" readonly="1" invisible="not q2_question and not q2_answer"/>
+                                <field name="q3_question" readonly="1" invisible="not q3_question"/>
+                                <field name="q3_answer" readonly="1" invisible="not q3_question and not q3_answer"/>
                             </group>
                         </page>
                     </notebook>

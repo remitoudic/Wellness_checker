@@ -27,7 +27,12 @@ class WellnessCheck(models.Model):
         help="The date when the pulse check was completed.",
     )
 
-    # Answers to the daily survey (referenced from wellness.question titles)
+    # Questions as they were asked, so that later changes do not affect them
+    q1_question = fields.Char("Question 1", readonly=True)
+    q2_question = fields.Char("Question 2", readonly=True)
+    q3_question = fields.Char("Question 3", readonly=True)
+
+    # Answers to the daily survey
     q1_answer = fields.Text("Answer 1")
     q2_answer = fields.Text("Answer 2")
     q3_answer = fields.Text("Answer 3")
